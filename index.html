@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Chocolate Day ❤️</title>
+
+<style>
+body{
+    margin:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    background:#1a1a1a;
+    font-family:'Segoe UI',sans-serif;
+}
+
+#card-container{
+    width:90%;
+    max-width:600px;
+    aspect-ratio:16/9;
+    background:white;
+    border-radius:15px;
+    position:relative;
+    overflow:hidden;
+    box-shadow:0 20px 50px rgba(0,0,0,0.6);
+    cursor:pointer;
+}
+
+.slide{
+    position:absolute;
+    inset:0;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    padding:20px;
+    animation:fade 0.7s ease;
+}
+
+.slide.active{
+    display:flex;
+}
+
+@keyframes fade{
+    from{opacity:0; transform:scale(0.95);}
+    to{opacity:1; transform:scale(1);}
+}
+
+img{
+    max-height:150px;
+    margin:15px 0;
+    animation:pop 0.8s ease;
+}
+
+@keyframes pop{
+    from{transform:scale(0.5); opacity:0;}
+    to{transform:scale(1); opacity:1;}
+}
+
+h1{
+    color:#8b4513;
+    margin-bottom:10px;
+}
+
+.footer-text{
+    color:#d63384;
+    font-weight:bold;
+    font-size:1.2rem;
+}
+
+.click-hint{
+    position:absolute;
+    bottom:8px;
+    right:15px;
+    font-size:0.7rem;
+    color:#aaa;
+}
+
+/* Heart burst */
+.heart{
+    position:absolute;
+    color:#ff4d6d;
+    font-size:20px;
+    animation:float 2s ease forwards;
+}
+
+@keyframes float{
+    from{opacity:1; transform:translateY(0);}
+    to{opacity:0; transform:translateY(-100px);}
+}
+</style>
+</head>
+
+<body onclick="nextSlide()">
+
+<div id="card-container">
+
+<div class="slide active" data-bg="#fff0f6">
+    <h1 style="color:#d63384;">I ate ur chocolate otw 😋</h1>
+    <p>🍫🍫</p>
+    <div class="footer-text">HAPPY CHOCOLATE DAY</div>
+</div>
+
+<div class="slide" data-bg="#fff4e6">
+    <h1>Hey my ❤️</h1>
+    <img src="images/choco_pie.jpg">
+</div>
+
+<div class="slide" data-bg="#ffe8cc">
+    <h1>You make my heart go</h1>
+    <img src="images/kitkat.jpg">
+    <div class="footer-text">(Skip a beat)</div>
+</div>
+
+<div class="slide" data-bg="#e6fcf5">
+    <h1>My mind gets</h1>
+    <img src="images/fuse.jpg">
+    <h1>when I see you ❤️</h1>
+</div>
+
+<div class="slide" data-bg="#f3f0ff">
+    <h1>You are true</h1>
+    <img src="images/gems.jpg">
+    <div class="footer-text">of my life ❤️</div>
+</div>
+
+<div class="slide" data-bg="#fff9db">
+    <h1>I give you</h1>
+    <img src="images/five_star.jpg">
+    <div class="footer-text">for being there for me ❤️</div>
+</div>
+
+<div class="slide" data-bg="#000">
+    <h1 style="color:white; font-family:cursive;">STAY TUNED 😘</h1>
+    <p style="color:#ddd;">one more surprise awaiting!</p>
+</div>
+
+<div class="click-hint">Click anywhere to continue…</div>
+
+</div>
+
+<script>
+let currentSlide = 0;
+const slides = document.querySelectorAll('.slide');
+const card = document.getElementById('card-container');
+
+function nextSlide(){
+    slides[currentSlide].classList.remove('active');
+    currentSlide = (currentSlide + 1) % slides.length;
+    slides[currentSlide].classList.add('active');
+
+    card.style.background = slides[currentSlide].dataset.bg;
+
+    if(currentSlide === slides.length - 1){
+        heartBurst();
+    }
+}
+
+function heartBurst(){
+    for(let i=0;i<20;i++){
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.innerHTML = '❤️';
+        heart.style.left = Math.random()*100 + '%';
+        heart.style.bottom = '20px';
+        heart.style.fontSize = (16 + Math.random()*20) + 'px';
+        card.appendChild(heart);
+        setTimeout(()=>heart.remove(),2000);
+    }
+}
+</script>
+
+</body>
+</html>
